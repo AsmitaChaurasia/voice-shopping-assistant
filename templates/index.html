@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 Voice Shopping Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .assistant-container { max-width: 420px; margin: 2rem auto; background: white; border-radius: 1.5rem; box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); overflow: hidden; }
+        .mic-button.recording { animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="assistant-container">
+        <!-- Header -->
+        <div class="bg-indigo-600 text-white p-6 text-center">
+            <h1 class="text-2xl font-bold flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-basket"><path d="m5 11 4-7"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.7-7.4"/><path d="m9 11 1 9"/><path d="M4.5 15.5h15"/><path d="m15 11-1 9"/></svg>
+                Voice Shopping Assistant
+            </h1>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-6">
+            <div class="flex items-center space-x-4">
+                <button id="micButton" class="mic-button bg-indigo-500 hover:bg-indigo-600 text-white p-4 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                    <svg id="micIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </button>
+                <select id="languageSelect" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-300">
+                    <option value="en-US">English (US)</option><option value="hi-IN">Hindi (India)</option><option value="es-ES">Spanish (Spain)</option><option value="fr-FR">French (France)</option>
+                </select>
+            </div>
+            <div class="mt-4 flex items-center space-x-2">
+                <input type="text" id="textInput" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Or type your command...">
+                <button id="sendButton" class="bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-3 px-5 rounded-lg transition">Send</button>
+            </div>
+            <div id="status" class="text-center text-gray-500 mt-4 text-sm min-h-[20px]">Click the mic to start.</div>
+        </div>
+        
+        <!-- Suggestions Bar -->
+        <div id="suggestionBar" class="bg-yellow-100 border-t border-b border-yellow-200 px-6 py-4 text-center text-yellow-800" style="display: none;"></div>
+        
+        <!-- Shopping List -->
+        <div class="px-6 pb-6">
+            <div class="bg-gray-50 p-6 rounded-2xl border">
+                <h2 class="text-xl font-semibold mb-4 text-gray-800">My Shopping List</h2>
+                <div id="cartContainer"></div>
+                <p id="emptyCartMessage" class="text-gray-500">Your cart is empty.</p>
+
+                <!-- Cart Total Section -->
+                <div id="cartTotalContainer" class="mt-4 pt-4 border-t" style="display: none;">
+                    <div class="flex justify-between items-center">
+                        <span class="text-lg font-semibold text-gray-800">Total</span>
+                        <span id="cartTotal" class="text-xl font-bold text-indigo-600"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const micButton = document.getElementById('micButton'), statusDiv = document.getElementById('status'), suggestionBar = document.getElementById('suggestionBar'), cartContainer = document.getElementById('cartContainer'), emptyCartMessage = document.getElementById('emptyCartMessage'), languageSelect = document.getElementById('languageSelect'), textInput = document.getElementById('textInput'), sendButton = document.getElementById('sendButton'), cartTotalContainer = document.getElementById('cartTotalContainer'), cartTotalSpan = document.getElementById('cartTotal');
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        
+        if (!SpeechRecognition) {
+            statusDiv.textContent = "Sorry, your browser doesn't support speech recognition."; micButton.disabled = true;
+        } else {
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false; recognition.interimResults = false;
+            micButton.addEventListener('click', () => { if (micButton.classList.contains('recording')) { recognition.stop(); return; } try { recognition.lang = languageSelect.value; recognition.start(); } catch (e) { statusDiv.textContent = "Error: Could not start voice recognition."; } });
+            recognition.onstart = () => { micButton.classList.add('recording'); statusDiv.textContent = 'Listening...'; };
+            recognition.onend = () => { micButton.classList.remove('recording'); statusDiv.textContent = 'Click the mic to start.'; };
+            recognition.onresult = async (event) => { const userText = event.results[event.results.length - 1][0].transcript.trim(); statusDiv.textContent = `You said: "${userText}"`; await sendCommand(userText); };
+            recognition.onerror = (event) => { statusDiv.textContent = `Error: ${event.error}. Please try again.`; };
+        }
+
+        sendButton.addEventListener('click', async () => { const userText = textInput.value.trim(); if (userText) { await sendCommand(userText); textInput.value = ''; } });
+        textInput.addEventListener('keypress', (event) => { if (event.key === 'Enter') sendButton.click(); });
+        suggestionBar.addEventListener('click', async (e) => { if (e.target.id === 'acceptSuggestion') { await sendCommand(`add ${e.target.dataset.item}`); suggestionBar.style.display = 'none'; } if (e.target.id === 'rejectSuggestion') { suggestionBar.style.display = 'none'; } });
+
+        async function sendCommand(userText) {
+            statusDiv.textContent = 'Processing...';
+            try {
+                const res = await fetch("/process", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: userText, lang: languageSelect.value }) });
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                const data = await res.json();
+                if (data.audioUrl) { new Audio(data.audioUrl).play(); }
+                updateCart(data.cart, data.cart_total);
+                updateSuggestion(data.suggestion);
+            } catch (error) { statusDiv.textContent = "Sorry, there was an error processing your request."; } finally { if (!micButton.classList.contains('recording')) statusDiv.textContent = 'Click the mic to start.'; }
+        }
+
+        function updateCart(categorizedCart, cartTotal) {
+            cartContainer.innerHTML = '';
+            if (categorizedCart && Object.keys(categorizedCart).length > 0) {
+                emptyCartMessage.style.display = 'none';
+                cartTotalContainer.style.display = 'block';
+
+                Object.keys(categorizedCart).sort().forEach(category => {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'mb-4';
+                    categoryDiv.innerHTML = `<h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">${category}</h3>`;
+                    const ul = document.createElement('ul');
+                    ul.className = 'space-y-2';
+                    categorizedCart[category].forEach(item => {
+                        const li = document.createElement('li');
+                        li.className = 'bg-white p-3 rounded-lg shadow-sm flex justify-between items-center';
+                        const itemPrice = item.price || 0, itemQuantity = item.quantity || 0, lineTotal = (itemPrice * itemQuantity).toFixed(2);
+                        li.innerHTML = `<div><span class="font-medium text-gray-800">${item.name}</span><span class="text-sm text-gray-500 block">₹${itemPrice.toFixed(2)} each</span></div><div class="text-right"><span class="font-semibold text-gray-800">₹${lineTotal}</span><span class="text-sm text-gray-500 block">Qty: ${itemQuantity}</span></div>`;
+                        ul.appendChild(li);
+                    });
+                    categoryDiv.appendChild(ul);
+                    cartContainer.appendChild(categoryDiv);
+                });
+                cartTotalSpan.textContent = `₹${cartTotal.toFixed(2)}`;
+            } else {
+                emptyCartMessage.style.display = 'block';
+                cartTotalContainer.style.display = 'none';
+            }
+        }
+
+        function updateSuggestion(suggestion) {
+            if (suggestion && suggestion.text && suggestion.item_to_add) {
+                suggestionBar.innerHTML = `${suggestion.text} <button id="acceptSuggestion" data-item="${suggestion.item_to_add}" class="bg-green-500 text-white font-bold py-1 px-3 rounded-md ml-2 text-sm hover:bg-green-600">Yes, add it!</button><button id="rejectSuggestion" class="bg-red-500 text-white font-bold py-1 px-3 rounded-md ml-1 text-sm hover:bg-red-600">No, thanks.</button>`;
+                suggestionBar.style.display = 'block';
+            } else {
+                suggestionBar.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+
