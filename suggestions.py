@@ -1,96 +1,83 @@
-import datetime
 import json
+from datetime import datetime
 import random
 
-# A dictionary mapping product categories to a common complementary product.
-# This helps in suggesting items that are frequently bought together.
-COMPLEMENTARY_PRODUCTS = {
-    "Pantry": "Onions",
-    "Snacks": "Coca-Cola",
-    "Beverages": "Parle-G Biscuits",
-    "Produce": "Tomatoes",
-    "Dairy": "Brown Bread",
-    "Bakery": "Amul Butter",
-    "Cleaning Supplies": "Paper Towels",
-    "Personal Care": "Tissues"
-}
-
 def load_products(path="data/products.json"):
-    """Loads the product catalog from the specified JSON file."""
+    """Loads the product catalog from a JSON file."""
     try:
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
-    except FileNotFoundError:
-        print(f"Error: Product catalog not found at {path}")
+    except (FileNotFoundError, json.JSONDecodeError):
+        # Return an empty list if the file doesn't exist or is invalid
         return []
 
 def get_current_season():
-    """Determines the current season based on the month."""
-    month = datetime.datetime.now().month
-    if month in [3, 4, 5, 6]:
-        return "Summer"
-    if month in [7, 8, 9]:
-        return "Monsoon"
-    return "Winter"
+    """Determines the current season based on the month for relevant suggestions."""
+    month = datetime.now().month
+    if month in [3, 4, 5]: return "Summer"
+    if month in [6, 7, 8]: return "Monsoon"
+    if month in [9, 10, 11]: return "Autumn"
+    return "Winter" # Dec, Jan, Feb
 
-def get_smart_suggestion(cart, product_catalog):
+def get_smart_suggestion(cart, catalog):
     """
-    Generates a smart suggestion based on the last item added or the current season.
-    It prioritizes complementary products first, then falls back to seasonal items.
+    Provides a context-aware suggestion. It prioritizes complementary products
+    and falls back to seasonal items if no complementary suggestion is found.
     """
-    if not cart:
+    if not cart or not catalog:
         return None
 
-    # 1. Try to find a complementary product suggestion.
-    last_added_item_name = cart[-1].get('name')
-    last_added_item = next((p for p in product_catalog if p['name'] == last_added_item_name), None)
+    cart_ids = {item['id'] for item in cart if item['id'] is not None}
 
-    if last_added_item and last_added_item['category'] in COMPLEMENTARY_PRODUCTS:
-        suggestion_name = COMPLEMENTARY_PRODUCTS[last_added_item['category']]
-        # Check if the suggested item is already in the cart.
-        if not any(item['name'] == suggestion_name for item in cart):
-            return {
-                "text": f"People who buy {last_added_item['name']} also buy {suggestion_name}. Would you like to add it?",
-                "item_to_add": suggestion_name
-            }
-
-    # 2. If no complementary suggestion is found, try a seasonal suggestion.
-    current_season = get_current_season()
-    seasonal_items = [p for p in product_catalog if p.get('season') == current_season]
-    
-    # Find a seasonal item that is not already in the cart.
-    for item in seasonal_items:
-        if not any(cart_item['name'] == item['name'] for cart_item in cart):
-            return {
-                "text": f"It's {current_season}! How about some fresh {item['name']}?",
-                "item_to_add": item['name']
-            }
-            
-    return None # No suggestion found.
-
-def get_substitute_suggestion(unavailable_item_name, product_catalog):
-    """
-    When an item is not found, this function searches the catalog to find a suitable substitute.
-    It performs a reverse lookup, finding products that list the unavailable item as an alternative.
-    """
-    search_term = unavailable_item_name.lower()
-    
-    # Find all products that list the unavailable item as a potential substitute.
-    possible_alternatives = []
-    for product in product_catalog:
-        if 'substitutes' in product and product['substitutes']:
-            for substitute in product['substitutes']:
-                if search_term in substitute.lower():
-                    possible_alternatives.append(product['name'])
-                    break # Move to the next product once a match is found.
-
-    if possible_alternatives:
-        # If multiple alternatives are found, pick one at random.
-        chosen_substitute = random.choice(possible_alternatives)
-        return {
-            "text": f"Sorry, {unavailable_item_name} is not available. Would you like {chosen_substitute} instead?",
-            "item_to_add": chosen_substitute
+    # 1. Prioritize Complementary Product Suggestions
+    last_item_added = next((p for p in catalog if p['id'] == cart[-1]['id']), None)
+    if last_item_added:
+        last_item_category = last_item_added.get("category")
+        # Simple logic map for complementary categories
+        complementary_map = {
+            "Pantry": "Produce", "Produce": "Pantry",
+            "Snacks": "Beverages", "Beverages": "Snacks",
+            "Dairy": "Bakery"
         }
-        
-    return None # No substitute found.
+        if last_item_category in complementary_map:
+            target_category = complementary_map[last_item_category]
+            suggestions = [p for p in catalog if p.get("category") == target_category and p['id'] not in cart_ids]
+            if suggestions:
+                suggestion = random.choice(suggestions)
+                return {
+                    "text": f"People who buy {last_item_added['name']} also buy {suggestion['name']}. Would you like to add it?",
+                    "item_to_add": suggestion['name']
+                }
+
+    # 2. Fallback to Seasonal Suggestions
+    current_season = get_current_season()
+    seasonal_suggestions = [p for p in catalog if p.get("season") == current_season and p['id'] not in cart_ids]
+    if seasonal_suggestions:
+        suggestion = random.choice(seasonal_suggestions)
+        return {
+            "text": f"It's {current_season}! How about some fresh {suggestion['name']}?",
+            "item_to_add": suggestion['name']
+        }
+
+    return None
+
+def get_substitute_suggestion(item_name, catalog):
+    """
+    Finds a substitute for an unavailable item by checking its pre-defined
+    substitutes list in the product catalog.
+    """
+    # First, find the product that the user might have been referring to via an alias
+    for product in catalog:
+        if item_name.lower() in [alias.lower() for alias in product.get("aliases", [])]:
+            # Now, find a substitute for that product
+            substitute_ids = product.get("substitutes", [])
+            if substitute_ids:
+                # Get the first substitute ID and find the corresponding product
+                substitute_product = next((p for p in catalog if p['id'] == substitute_ids[0]), None)
+                if substitute_product:
+                    return {
+                        "text": f"We don't have {product['name']}, but we have {substitute_product['name']}. Add it instead?",
+                        "item_to_add": substitute_product['name']
+                    }
+    return None
 

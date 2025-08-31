@@ -1,0 +1,5 @@
+My approach to the Voice Command Shopping Assistant was to build a robust, modular, and user-centric application. I selected a Python Flask backend for its scalability and a standard HTML/JavaScript frontend, using Tailwind CSS for a clean, mobile-first UI.
+
+The application's intelligence is powered by the Groq AI API, chosen for its high-speed Natural Language Processing. This allows the assistant to accurately interpret complex user commands, including multilingual phrases, quantities, and price-filtered searches. For voice I/O, I utilized the browser's native Web Speech API for speech-to-text and the gTTS library for clear audio feedback.
+
+A key architectural decision was to create an intelligent product catalog by enriching the data with categories, seasons, substitutes, and aliases. This data fuels a dedicated suggestions module (suggestions.py) that provides complementary, seasonal, and substitute recommendations. The application automatically categorizes the shopping list and calculates the total cost, creating a seamless user experience that fulfills all project requirements with a focus on robustness and usability.

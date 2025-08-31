@@ -105,7 +105,6 @@
             if (categorizedCart && Object.keys(categorizedCart).length > 0) {
                 emptyCartMessage.style.display = 'none';
                 cartTotalContainer.style.display = 'block';
-
                 Object.keys(categorizedCart).sort().forEach(category => {
                     const categoryDiv = document.createElement('div');
                     categoryDiv.className = 'mb-4';
@@ -131,7 +130,7 @@
 
         function updateSuggestion(suggestion) {
             if (suggestion && suggestion.text && suggestion.item_to_add) {
-                suggestionBar.innerHTML = `${suggestion.text} <button id="acceptSuggestion" data-item="${suggestion.item_to_add}" class="bg-green-500 text-white font-bold py-1 px-3 rounded-md ml-2 text-sm hover:bg-green-600">Yes, add it!</button><button id="rejectSuggestion" class="bg-red-500 text-white font-bold py-1 px-3 rounded-md ml-1 text-sm hover:bg-red-600">No, thanks.</button>`;
+                suggestionBar.innerHTML = `<div class="flex flex-col sm:flex-row justify-center items-center gap-2"><span>${suggestion.text}</span><div><button id="acceptSuggestion" data-item="${suggestion.item_to_add}" class="bg-green-500 text-white font-bold py-1 px-3 rounded-md text-sm hover:bg-green-600 transition">Yes, add it!</button> <button id="rejectSuggestion" class="bg-red-500 text-white font-bold py-1 px-3 rounded-md text-sm hover:bg-red-600 transition ml-2">No, thanks.</button></div></div>`;
                 suggestionBar.style.display = 'block';
             } else {
                 suggestionBar.style.display = 'none';

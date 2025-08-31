@@ -1,802 +1,253 @@
 [
-{
-"id": 1,
-"name": "Fortune Oil",
-"brand": "Fortune",
-"price": 150,
-"qty": "1L",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Mustard Oil", "Olive Oil", "Ghee"]
-},
-{
-"id": 2,
-"name": "Aashirvaad Atta",
-"brand": "ITC",
-"price": 250,
-"qty": "5kg",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Basmati Rice"]
-},
-{
-"id": 3,
-"name": "Tata Salt",
-"brand": "Tata",
-"price": 25,
-"qty": "1kg",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": []
-},
-{
-"id": 4,
-"name": "Amul Butter",
-"brand": "Amul",
-"price": 52,
-"qty": "100g",
-"category": "Dairy",
-"season": "Year-round",
-"substitutes": ["Ghee", "Peanut Butter"]
-},
-{
-"id": 5,
-"name": "Parle-G Biscuits",
-"brand": "Parle",
-"price": 10,
-"qty": "80g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Britannia Good Day Cookies"]
-},
-{
-"id": 6,
-"name": "Maggi Noodles",
-"brand": "Nestle",
-"price": 14,
-"qty": "70g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Saffola Masala Oats", "Pasta"]
-},
-{
-"id": 7,
-"name": "Red Label Tea",
-"brand": "Brooke Bond",
-"price": 120,
-"qty": "250g",
-"category": "Beverages",
-"season": "Year-round",
-"substitutes": ["Nescafe Classic Coffee", "Green Tea"]
-},
-{
-"id": 8,
-"name": "Onions",
-"brand": "Local",
-"price": 40,
-"qty": "1kg",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Garlic", "Ginger"]
-},
-{
-"id": 9,
-"name": "Tomatoes",
-"brand": "Local",
-"price": 30,
-"qty": "1kg",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Kissan Tomato Ketchup"]
-},
-{
-"id": 10,
-"name": "Colgate Toothpaste",
-"brand": "Colgate",
-"price": 95,
-"qty": "200g",
-"category": "Personal Care",
-"season": "Year-round",
-"substitutes": ["Listerine Mouthwash"]
-},
-{
-"id": 11,
-"name": "Basmati Rice",
-"brand": "India Gate",
-"price": 180,
-"qty": "1kg",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Aashirvaad Atta"]
-},
-{
-"id": 12,
-"name": "Amul Taaza Milk",
-"brand": "Amul",
-"price": 27,
-"qty": "500ml",
-"category": "Dairy",
-"season": "Year-round",
-"substitutes": ["Amul Dahi", "Paneer"]
-},
-{
-"id": 13,
-"name": "Sugar",
-"brand": "Madhur",
-"price": 55,
-"qty": "1kg",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Honey"]
-},
-{
-"id": 14,
-"name": "Turmeric Powder",
-"brand": "Everest",
-"price": 45,
-"qty": "100g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Red Chilli Powder", "Coriander Powder"]
-},
-{
-"id": 15,
-"name": "Lays Classic Salted Chips",
-"brand": "Lays",
-"price": 20,
-"qty": "52g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Haldiram's Bhujia", "Bingo Mad Angles"]
-},
-{
-"id": 16,
-"name": "Lifebuoy Soap",
-"brand": "Lifebuoy",
-"price": 32,
-"qty": "125g",
-"category": "Personal Care",
-"season": "Year-round",
-"substitutes": ["Dettol Handwash", "Johnson's Baby Soap"]
-},
-{
-"id": 17,
-"name": "Surf Excel Detergent Powder",
-"brand": "Hindustan Unilever",
-"price": 110,
-"qty": "1kg",
-"category": "Cleaning Supplies",
-"season": "Year-round",
-"substitutes": ["Vim Dishwash Liquid"]
-},
-{
-"id": 18,
-"name": "Harpic Toilet Cleaner",
-"brand": "Harpic",
-"price": 90,
-"qty": "500ml",
-"category": "Cleaning Supplies",
-"season": "Year-round",
-"substitutes": ["Lizol Floor Cleaner"]
-},
-{
-"id": 19,
-"name": "Potatoes",
-"brand": "Local",
-"price": 35,
-"qty": "1kg",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Onions", "Tomatoes"]
-},
-{
-"id": 20,
-"name": "Cadbury Dairy Milk Chocolate",
-"brand": "Cadbury",
-"price": 40,
-"qty": "50g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Kwality Wall's Vanilla Ice Cream"]
-},
-{
-"id": 21,
-"name": "Toor Dal",
-"brand": "Tata Sampann",
-"price": 140,
-"qty": "1kg",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Moong Dal"]
-},
-{
-"id": 22,
-"name": "Clinic Plus Shampoo",
-"brand": "Hindustan Unilever",
-"price": 1,
-"qty": "6ml Sachet",
-"category": "Personal Care",
-"season": "Year-round",
-"substitutes": ["Parachute Coconut Oil"]
-},
-{
-"id": 23,
-"name": "Nescafe Classic Coffee",
-"brand": "Nestle",
-"price": 150,
-"qty": "50g",
-"category": "Beverages",
-"season": "Year-round",
-"substitutes": ["Red Label Tea", "Green Tea"]
-},
-{
-"id": 24,
-"name": "Britannia Good Day Cookies",
-"brand": "Britannia",
-"price": 35,
-"qty": "200g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Parle-G Biscuits"]
-},
-{
-"id": 25,
-"name": "Kissan Tomato Ketchup",
-"brand": "Kissan",
-"price": 115,
-"qty": "950g",
-"category": "Condiments",
-"season": "Year-round",
-"substitutes": ["Soya Sauce", "Vinegar"]
-},
-{
-"id": 26,
-"name": "Safal Frozen Green Peas",
-"brand": "Mother Dairy",
-"price": 50,
-"qty": "500g",
-"category": "Frozen Foods",
-"season": "Year-round",
-"substitutes": ["McCain French Fries"]
-},
-{
-"id": 27,
-"name": "Vim Dishwash Liquid",
-"brand": "Hindustan Unilever",
-"price": 105,
-"qty": "500ml",
-"category": "Cleaning Supplies",
-"season": "Year-round",
-"substitutes": ["Surf Excel Detergent Powder"]
-},
-{
-"id": 28,
-"name": "Apples",
-"brand": "Local",
-"price": 120,
-"qty": "1kg",
-"category": "Produce",
-"season": "Winter",
-"substitutes": ["Bananas", "Pears"]
-},
-{
-"id": 29,
-"name": "Bananas",
-"brand": "Local",
-"price": 50,
-"qty": "1 dozen",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Apples", "Pears"]
-},
-{
-"id": 30,
-"name": "Amul Dahi",
-"brand": "Amul",
-"price": 30,
-"qty": "200g",
-"category": "Dairy",
-"season": "Year-round",
-"substitutes": ["Amul Taaza Milk"]
-},
-{
-"id": 31,
-"name": "Eggs",
-"brand": "Local",
-"price": 72,
-"qty": "12",
-"category": "Dairy",
-"season": "Year-round",
-"substitutes": ["Paneer"]
-},
-{
-"id": 32,
-"name": "Coca-Cola",
-"brand": "Coca-Cola",
-"price": 40,
-"qty": "750ml",
-"category": "Beverages",
-"season": "Year-round",
-"substitutes": ["Sprite", "Real Fruit Juice - Mixed Fruit"]
-},
-{
-"id": 33,
-"name": "Dettol Handwash",
-"brand": "Dettol",
-"price": 80,
-"qty": "200ml",
-"category": "Personal Care",
-"season": "Year-round",
-"substitutes": ["Lifebuoy Soap"]
-},
-{
-"id": 34,
-"name": "MDH Garam Masala",
-"brand": "MDH",
-"price": 70,
-"qty": "100g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Chana Masala", "Turmeric Powder"]
-},
-{
-"id": 35,
-"name": "Amul Cheese Slices",
-"brand": "Amul",
-"price": 120,
-"qty": "200g",
-"category": "Dairy",
-"season": "Year-round",
-"substitutes": ["Paneer"]
-},
-{
-"id": 36,
-"name": "Kwality Wall's Vanilla Ice Cream",
-"brand": "Kwality Wall's",
-"price": 150,
-"qty": "700ml",
-"category": "Frozen Foods",
-"season": "Summer",
-"substitutes": ["Cadbury Dairy Milk Chocolate"]
-},
-{
-"id": 37,
-"name": "Saffola Masala Oats",
-"brand": "Saffola",
-"price": 160,
-"qty": "400g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Maggi Noodles"]
-},
-{
-"id": 38,
-"name": "Moong Dal",
-"brand": "Local",
-"price": 130,
-"qty": "1kg",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Toor Dal"]
-},
-{
-"id": 39,
-"name": "Ginger",
-"brand": "Local",
-"price": 20,
-"qty": "100g",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Garlic", "Onions"]
-},
-{
-"id": 40,
-"name": "Garlic",
-"brand": "Local",
-"price": 25,
-"qty": "100g",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Ginger", "Onions"]
-},
-{
-"id": 41,
-"name": "Brown Bread",
-"brand": "Britannia",
-"price": 45,
-"qty": "400g",
-"category": "Bakery",
-"season": "Year-round",
-"substitutes": ["Aashirvaad Atta"]
-},
-{
-"id": 42,
-"name": "Paneer",
-"brand": "Mother Dairy",
-"price": 90,
-"qty": "200g",
-"category": "Dairy",
-"season": "Year-round",
-"substitutes": ["Amul Cheese Slices", "Eggs"]
-},
-{
-"id": 43,
-"name": "Real Fruit Juice - Mixed Fruit",
-"brand": "Real",
-"price": 110,
-"qty": "1L",
-"category": "Beverages",
-"season": "Year-round",
-"substitutes": ["Coca-Cola", "Sprite"]
-},
-{
-"id": 44,
-"name": "Red Chilli Powder",
-"brand": "Everest",
-"price": 60,
-"qty": "100g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Turmeric Powder", "MDH Garam Masala"]
-},
-{
-"id": 45,
-"name": "Coriander Powder",
-"brand": "MDH",
-"price": 35,
-"qty": "100g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Turmeric Powder", "MDH Garam Masala"]
-},
-{
-"id": 46,
-"name": "Parachute Coconut Oil",
-"brand": "Marico",
-"price": 45,
-"qty": "100ml",
-"category": "Personal Care",
-"season": "Year-round",
-"substitutes": ["Clinic Plus Shampoo"]
-},
-{
-"id": 47,
-"name": "Lizol Floor Cleaner",
-"brand": "Lizol",
-"price": 93,
-"qty": "500ml",
-"category": "Cleaning Supplies",
-"season": "Year-round",
-"substitutes": ["Harpic Toilet Cleaner"]
-},
-{
-"id": 48,
-"name": "Good Knight Gold Flash",
-"brand": "Godrej",
-"price": 85,
-"qty": "45ml Refill",
-"category": "Household",
-"season": "Monsoon",
-"substitutes": ["All Out Ultra"]
-},
-{
-"id": 49,
-"name": "Haldiram's Bhujia",
-"brand": "Haldiram's",
-"price": 55,
-"qty": "200g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Lays Classic Salted Chips", "Bingo Mad Angles"]
-},
-{
-"id": 50,
-"name": "Spinach",
-"brand": "Local",
-"price": 20,
-"qty": "1 bunch",
-"category": "Produce",
-"season": "Winter",
-"substitutes": ["Coriander Leaves", "Cabbage"]
-},
-{
-"id": 51,
-"name": "Carrots",
-"brand": "Local",
-"price": 40,
-"qty": "500g",
-"category": "Produce",
-"season": "Winter",
-"substitutes": ["Tomatoes", "Bell Peppers (Capsicum)"]
-},
-{
-"id": 52,
-"name": "Ghee",
-"brand": "Amul",
-"price": 550,
-"qty": "1L",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Amul Butter"]
-},
-{
-"id": 53,
-"name": "Pears",
-"brand": "Imported",
-"price": 150,
-"qty": "1kg",
-"category": "Produce",
-"season": "Monsoon",
-"substitutes": ["Apples", "Bananas"]
-},
-{
-"id": 54,
-"name": "Sprite",
-"brand": "Coca-Cola",
-"price": 40,
-"qty": "750ml",
-"category": "Beverages",
-"season": "Year-round",
-"substitutes": ["Coca-Cola", "Real Fruit Juice - Mixed Fruit"]
-},
-{
-"id": 55,
-"name": "All Out Ultra",
-"brand": "SC Johnson",
-"price": 80,
-"qty": "45ml Refill",
-"category": "Household",
-"season": "Monsoon",
-"substitutes": ["Good Knight Gold Flash"]
-},
-{
-"id": 56,
-"name": "McCain French Fries",
-"brand": "McCain",
-"price": 99,
-"qty": "420g",
-"category": "Frozen Foods",
-"season": "Year-round",
-"substitutes": ["Safal Frozen Green Peas"]
-},
-{
-"id": 57,
-"name": "Chana Masala",
-"brand": "MDH",
-"price": 65,
-"qty": "100g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["MDH Garam Masala"]
-},
-{
-"id": 58,
-"name": "Bingo Mad Angles",
-"brand": "ITC",
-"price": 10,
-"qty": "40g",
-"category": "Snacks",
-"season": "Year-round",
-"substitutes": ["Lays Classic Salted Chips", "Haldiram's Bhujia"]
-},
-{
-"id": 59,
-"name": "Coriander Leaves",
-"brand": "Local",
-"price": 10,
-"qty": "1 bunch",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Spinach"]
-},
-{
-"id": 60,
-"name": "Mustard Oil",
-"brand": "Patanjali",
-"price": 160,
-"qty": "1L",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Fortune Oil", "Olive Oil", "Ghee"]
-},
-{
-"id": 61,
-"name": "Paper Towels",
-"brand": "Solimo",
-"price": 250,
-"qty": "2 Rolls",
-"category": "Household",
-"season": "Year-round",
-"substitutes": ["Tissues"]
-},
-{
-"id": 62,
-"name": "Tissues",
-"brand": "Origami",
-"price": 80,
-"qty": "100 pulls",
-"category": "Household",
-"season": "Year-round",
-"substitutes": ["Paper Towels"]
-},
-{
-"id": 63,
-"name": "Aluminum Foil",
-"brand": "Hindalco",
-"price": 120,
-"qty": "18m",
-"category": "Household",
-"season": "Year-round",
-"substitutes": []
-},
-{
-"id": 64,
-"name": "Johnson's Baby Soap",
-"brand": "Johnson & Johnson",
-"price": 40,
-"qty": "75g",
-"category": "Baby Products",
-"season": "Year-round",
-"substitutes": ["Lifebuoy Soap"]
-},
-{
-"id": 65,
-"name": "Pampers Diapers",
-"brand": "P&G",
-"price": 500,
-"qty": "48 pack",
-"category": "Baby Products",
-"season": "Year-round",
-"substitutes": []
-},
-{
-"id": 66,
-"name": "Pedigree Dog Food",
-"brand": "Mars",
-"price": 350,
-"qty": "3kg",
-"category": "Pet Supplies",
-"season": "Year-round",
-"substitutes": []
-},
-{
-"id": 67,
-"name": "Whiskas Cat Food",
-"brand": "Mars",
-"price": 180,
-"qty": "480g",
-"category": "Pet Supplies",
-"season": "Year-round",
-"substitutes": []
-},
-{
-"id": 68,
-"name": "Soya Sauce",
-"brand": "Ching's",
-"price": 55,
-"qty": "200g",
-"category": "Condiments",
-"season": "Year-round",
-"substitutes": ["Vinegar", "Kissan Tomato Ketchup"]
-},
-{
-"id": 69,
-"name": "Vinegar",
-"brand": "American Garden",
-"price": 80,
-"qty": "473ml",
-"category": "Condiments",
-"season": "Year-round",
-"substitutes": ["Soya Sauce"]
-},
-{
-"id": 70,
-"name": "Olive Oil",
-"brand": "Figaro",
-"price": 350,
-"qty": "500ml",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Fortune Oil", "Mustard Oil", "Ghee"]
-},
-{
-"id": 71,
-"name": "Pasta",
-"brand": "Bambino",
-"price": 90,
-"qty": "500g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Maggi Noodles"]
-},
-{
-"id": 72,
-"name": "Peanut Butter",
-"brand": "Pintola",
-"price": 250,
-"qty": "1kg",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Amul Butter", "Jam - Mixed Fruit"]
-},
-{
-"id": 73,
-"name": "Jam - Mixed Fruit",
-"brand": "Kissan",
-"price": 140,
-"qty": "500g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Peanut Butter", "Honey"]
-},
-{
-"id": 74,
-"name": "Honey",
-"brand": "Dabur",
-"price": 200,
-"qty": "500g",
-"category": "Pantry",
-"season": "Year-round",
-"substitutes": ["Sugar", "Jam - Mixed Fruit"]
-},
-{
-"id": 75,
-"name": "Green Tea",
-"brand": "Lipton",
-"price": 150,
-"qty": "25 Bags",
-"category": "Beverages",
-"season": "Year-round",
-"substitutes": ["Red Label Tea", "Nescafe Classic Coffee"]
-},
-{
-"id": 76,
-"name": "Cabbage",
-"brand": "Local",
-"price": 30,
-"qty": "1 pc",
-"category": "Produce",
-"season": "Winter",
-"substitutes": ["Cauliflower", "Spinach"]
-},
-{
-"id": 77,
-"name": "Cauliflower",
-"brand": "Local",
-"price": 40,
-"qty": "1 pc",
-"category": "Produce",
-"season": "Winter",
-"substitutes": ["Cabbage", "Broccoli"]
-},
-{
-"id": 78,
-"name": "Bell Peppers (Capsicum)",
-"brand": "Local",
-"price": 60,
-"qty": "500g",
-"category": "Produce",
-"season": "Year-round",
-"substitutes": ["Tomatoes", "Onions"]
-},
-{
-"id": 79,
-"name": "Knorr Soup Packets",
-"brand": "Knorr",
-"price": 55,
-"qty": "4 servings",
-"category": "Snacks",
-"season": "Monsoon",
-"substitutes": ["Maggi Noodles"]
-},
-{
-"id": 80,
-"name": "Listerine Mouthwash",
-"brand": "Listerine",
-"price": 140,
-"qty": "250ml",
-"category": "Personal Care",
-"season": "Year-round",
-"substitutes": ["Colgate Toothpaste"]
-}
+    {
+        "id": 1, "name": "Fortune Oil", "brand": "Fortune", "price": 150, "qty": "1L", "category": "Pantry",
+        "season": "All", "substitutes": [60], "aliases": ["cooking oil", "refined oil"]
+    },
+    {
+        "id": 2, "name": "Aashirvaad Atta", "brand": "ITC", "price": 250, "qty": "5kg", "category": "Pantry",
+        "season": "All", "substitutes": [], "aliases": ["atta", "wheat flour", "flour"]
+    },
+    {
+        "id": 3, "name": "Tata Salt", "brand": "Tata", "price": 25, "qty": "1kg", "category": "Pantry",
+        "season": "All", "substitutes": [], "aliases": ["salt", "namak"]
+    },
+    {
+        "id": 4, "name": "Amul Butter", "brand": "Amul", "price": 52, "qty": "100g", "category": "Dairy",
+        "season": "All", "substitutes": [], "aliases": ["butter", "makkhan"]
+    },
+    {
+        "id": 5, "name": "Parle-G Biscuits", "brand": "Parle", "price": 10, "qty": "80g", "category": "Snacks",
+        "season": "All", "substitutes": [24], "aliases": ["biscuits", "parle g"]
+    },
+    {
+        "id": 6, "name": "Maggi Noodles", "brand": "Nestle", "price": 14, "qty": "70g", "category": "Snacks",
+        "season": "All", "substitutes": [71], "aliases": ["maggi", "noodles"]
+    },
+    {
+        "id": 7, "name": "Red Label Tea", "brand": "Brooke Bond", "price": 120, "qty": "250g", "category": "Beverages",
+        "season": "All", "substitutes": [75], "aliases": ["tea", "chai", "chai patti"]
+    },
+    {
+        "id": 8, "name": "Onions", "brand": "Local", "price": 40, "qty": "1kg", "category": "Produce",
+        "season": "All", "substitutes": [], "aliases": ["onion", "pyaaz"]
+    },
+    {
+        "id": 9, "name": "Tomatoes", "brand": "Local", "price": 30, "qty": "1kg", "category": "Produce",
+        "season": "All", "substitutes": [], "aliases": ["tomato", "tamatar"]
+    },
+    {
+        "id": 10, "name": "Colgate Toothpaste", "brand": "Colgate", "price": 95, "qty": "200g", "category": "Personal Care",
+        "season": "All", "substitutes": [], "aliases": ["toothpaste"]
+    },
+    {
+        "id": 11, "name": "Basmati Rice", "brand": "India Gate", "price": 180, "qty": "1kg", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["rice", "chawal"]
+    },
+    {
+        "id": 12, "name": "Amul Taaza Milk", "brand": "Amul", "price": 27, "qty": "500ml", "category": "Dairy", "season": "All", "substitutes": [], "aliases": ["milk", "doodh"]
+    },
+    {
+        "id": 13, "name": "Sugar", "brand": "Madhur", "price": 55, "qty": "1kg", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["cheeni", "shakkar"]
+    },
+    {
+        "id": 14, "name": "Turmeric Powder", "brand": "Everest", "price": 45, "qty": "100g", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["haldi"]
+    },
+    {
+        "id": 15, "name": "Lays Classic Salted Chips", "brand": "Lays", "price": 20, "qty": "52g", "category": "Snacks", "season": "All", "substitutes": [58], "aliases": ["chips", "lays chips"]
+    },
+    {
+        "id": 16, "name": "Lifebuoy Soap", "brand": "Lifebuoy", "price": 32, "qty": "125g", "category": "Personal Care", "season": "All", "substitutes": [33], "aliases": ["soap", "sabun"]
+    },
+    {
+        "id": 17, "name": "Surf Excel Detergent Powder", "brand": "Hindustan Unilever", "price": 110, "qty": "1kg", "category": "Cleaning Supplies", "season": "All", "substitutes": [], "aliases": ["detergent", "washing powder"]
+    },
+    {
+        "id": 18, "name": "Harpic Toilet Cleaner", "brand": "Harpic", "price": 90, "qty": "500ml", "category": "Cleaning Supplies", "season": "All", "substitutes": [], "aliases": ["toilet cleaner"]
+    },
+    {
+        "id": 19, "name": "Potatoes", "brand": "Local", "price": 35, "qty": "1kg", "category": "Produce", "season": "All", "substitutes": [], "aliases": ["potato", "aaloo", "aalu"]
+    },
+    {
+        "id": 20, "name": "Cadbury Dairy Milk Chocolate", "brand": "Cadbury", "price": 40, "qty": "50g", "category": "Snacks", "season": "All", "substitutes": [], "aliases": ["chocolate", "dairy milk"]
+    },
+    {
+        "id": 21, "name": "Toor Dal", "brand": "Tata Sampann", "price": 140, "qty": "1kg", "category": "Pantry", "season": "All", "substitutes": [38], "aliases": ["arhar dal", "dal"]
+    },
+    {
+        "id": 22, "name": "Clinic Plus Shampoo", "brand": "Hindustan Unilever", "price": 1, "qty": "6ml Sachet", "category": "Personal Care", "season": "All", "substitutes": [], "aliases": ["shampoo"]
+    },
+    {
+        "id": 23, "name": "Nescafe Classic Coffee", "brand": "Nestle", "price": 150, "qty": "50g", "category": "Beverages", "season": "All", "substitutes": [7], "aliases": ["coffee"]
+    },
+    {
+        "id": 24, "name": "Britannia Good Day Cookies", "brand": "Britannia", "price": 35, "qty": "200g", "category": "Snacks", "season": "All", "substitutes": [5], "aliases": ["cookies", "good day"]
+    },
+    {
+        "id": 25, "name": "Kissan Tomato Ketchup", "brand": "Kissan", "price": 115, "qty": "950g", "category": "Condiments", "season": "All", "substitutes": [], "aliases": ["ketchup", "tomato sauce"]
+    },
+    {
+        "id": 26, "name": "Safal Frozen Green Peas", "brand": "Mother Dairy", "price": 50, "qty": "500g", "category": "Frozen Foods", "season": "All", "substitutes": [], "aliases": ["frozen peas", "matar"]
+    },
+    {
+        "id": 27, "name": "Vim Dishwash Liquid", "brand": "Hindustan Unilever", "price": 105, "qty": "500ml", "category": "Cleaning Supplies", "season": "All", "substitutes": [], "aliases": ["dishwash liquid", "vim bar"]
+    },
+    {
+        "id": 28, "name": "Apples", "brand": "Local", "price": 120, "qty": "1kg", "category": "Produce", "season": "Winter", "substitutes": [53], "aliases": ["apple", "seb"]
+    },
+    {
+        "id": 29, "name": "Bananas", "brand": "Local", "price": 50, "qty": "1 dozen", "category": "Produce", "season": "All", "substitutes": [], "aliases": ["banana", "kela"]
+    },
+    {
+        "id": 30, "name": "Amul Dahi", "brand": "Amul", "price": 30, "qty": "200g", "category": "Dairy", "season": "All", "substitutes": [], "aliases": ["dahi", "yogurt", "curd"]
+    },
+    {
+        "id": 31, "name": "Eggs", "brand": "Local", "price": 72, "qty": "12", "category": "Dairy", "season": "All", "substitutes": [42], "aliases": ["egg", "anda"]
+    },
+    {
+        "id": 32, "name": "Coca-Cola", "brand": "Coca-Cola", "price": 40, "qty": "750ml", "category": "Beverages", "season": "All", "substitutes": [54], "aliases": ["coke", "cold drink"]
+    },
+    {
+        "id": 33, "name": "Dettol Handwash", "brand": "Dettol", "price": 80, "qty": "200ml", "category": "Personal Care", "season": "All", "substitutes": [16], "aliases": ["handwash"]
+    },
+    {
+        "id": 34, "name": "MDH Garam Masala", "brand": "MDH", "price": 70, "qty": "100g", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["garam masala"]
+    },
+    {
+        "id": 35, "name": "Amul Cheese Slices", "brand": "Amul", "price": 120, "qty": "200g", "category": "Dairy", "season": "All", "substitutes": [42], "aliases": ["cheese", "cheese slices"]
+    },
+    {
+        "id": 36, "name": "Kwality Wall's Vanilla Ice Cream", "brand": "Kwality Wall's", "price": 150, "qty": "700ml", "category": "Frozen Foods", "season": "Summer", "substitutes": [], "aliases": ["ice cream", "vanilla ice cream"]
+    },
+    {
+        "id": 37, "name": "Saffola Masala Oats", "brand": "Saffola", "price": 160, "qty": "400g", "category": "Snacks", "season": "All", "substitutes": [], "aliases": ["oats", "masala oats"]
+    },
+    {
+        "id": 38, "name": "Moong Dal", "brand": "Local", "price": 130, "qty": "1kg", "category": "Pantry", "season": "All", "substitutes": [21], "aliases": []
+    },
+    {
+        "id": 39, "name": "Ginger", "brand": "Local", "price": 20, "qty": "100g", "category": "Produce", "season": "All", "substitutes": [], "aliases": ["adrak"]
+    },
+    {
+        "id": 40, "name": "Garlic", "brand": "Local", "price": 25, "qty": "100g", "category": "Produce", "season": "All", "substitutes": [], "aliases": ["lehsun"]
+    },
+    {
+        "id": 41, "name": "Brown Bread", "brand": "Britannia", "price": 45, "qty": "400g", "category": "Bakery", "season": "All", "substitutes": [], "aliases": ["bread"]
+    },
+    {
+        "id": 42, "name": "Paneer", "brand": "Mother Dairy", "price": 90, "qty": "200g", "category": "Dairy", "season": "All", "substitutes": [35], "aliases": ["cottage cheese"]
+    },
+    {
+        "id": 43, "name": "Real Fruit Juice - Mixed Fruit", "brand": "Real", "price": 110, "qty": "1L", "category": "Beverages", "season": "All", "substitutes": [], "aliases": ["juice", "fruit juice"]
+    },
+    {
+        "id": 44, "name": "Red Chilli Powder", "brand": "Everest", "price": 60, "qty": "100g", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["lal mirch"]
+    },
+    {
+        "id": 45, "name": "Coriander Powder", "brand": "MDH", "price": 35, "qty": "100g", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["dhania powder"]
+    },
+    {
+        "id": 46, "name": "Parachute Coconut Oil", "brand": "Marico", "price": 45, "qty": "100ml", "category": "Personal Care", "season": "All", "substitutes": [], "aliases": ["coconut oil"]
+    },
+    {
+        "id": 47, "name": "Lizol Floor Cleaner", "brand": "Lizol", "price": 93, "qty": "500ml", "category": "Cleaning Supplies", "season": "All", "substitutes": [], "aliases": ["floor cleaner"]
+    },
+    {
+        "id": 48, "name": "Good Knight Gold Flash", "brand": "Godrej", "price": 85, "qty": "45ml Refill", "category": "Household", "season": "Monsoon", "substitutes": [55], "aliases": ["mosquito repellent"]
+    },
+    {
+        "id": 49, "name": "Haldiram's Bhujia", "brand": "Haldiram's", "price": 55, "qty": "200g", "category": "Snacks", "season": "All", "substitutes": [], "aliases": ["bhujia", "namkeen"]
+    },
+    {
+        "id": 50, "name": "Spinach", "brand": "Local", "price": 20, "qty": "1 bunch", "category": "Produce", "season": "Winter", "substitutes": [], "aliases": ["palak"]
+    },
+    {
+        "id": 51, "name": "Carrots", "brand": "Local", "price": 40, "qty": "500g", "category": "Produce", "season": "Winter", "substitutes": [], "aliases": ["gajar"]
+    },
+    {
+        "id": 52, "name": "Ghee", "brand": "Amul", "price": 550, "qty": "1L", "category": "Pantry", "season": "All", "substitutes": [4], "aliases": ["clarified butter"]
+    },
+    {
+        "id": 53, "name": "Pears", "brand": "Imported", "price": 150, "qty": "1kg", "category": "Produce", "season": "Monsoon", "substitutes": [28], "aliases": ["pear", "nashpati"]
+    },
+    {
+        "id": 54, "name": "Sprite", "brand": "Coca-Cola", "price": 40, "qty": "750ml", "category": "Beverages", "season": "All", "substitutes": [32], "aliases": []
+    },
+    {
+        "id": 55, "name": "All Out Ultra", "brand": "SC Johnson", "price": 80, "qty": "45ml Refill", "category": "Household", "season": "Monsoon", "substitutes": [48], "aliases": []
+    },
+    {
+        "id": 56, "name": "McCain French Fries", "brand": "McCain", "price": 99, "qty": "420g", "category": "Frozen Foods", "season": "All", "substitutes": [], "aliases": ["french fries", "fries"]
+    },
+    {
+        "id": 57, "name": "Chana Masala", "brand": "MDH", "price": 65, "qty": "100g", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["chole masala"]
+    },
+    {
+        "id": 58, "name": "Bingo Mad Angles", "brand": "ITC", "price": 10, "qty": "40g", "category": "Snacks", "season": "All", "substitutes": [15], "aliases": ["mad angles"]
+    },
+    {
+        "id": 59, "name": "Coriander Leaves", "brand": "Local", "price": 10, "qty": "1 bunch", "category": "Produce", "season": "All", "substitutes": [], "aliases": ["dhania", "cilantro"]
+    },
+    {
+        "id": 60, "name": "Mustard Oil", "brand": "Patanjali", "price": 160, "qty": "1L", "category": "Pantry", "season": "All", "substitutes": [1], "aliases": ["sarson ka tel"]
+    },
+    {
+        "id": 61, "name": "Paper Towels", "brand": "Solimo", "price": 250, "qty": "2 Rolls", "category": "Household", "season": "All", "substitutes": [62], "aliases": ["kitchen roll"]
+    },
+    {
+        "id": 62, "name": "Tissues", "brand": "Origami", "price": 80, "qty": "100 pulls", "category": "Household", "season": "All", "substitutes": [61], "aliases": ["tissue paper", "napkins"]
+    },
+    {
+        "id": 63, "name": "Aluminum Foil", "brand": "Hindalco", "price": 120, "qty": "18m", "category": "Household", "season": "All", "substitutes": [], "aliases": ["foil paper"]
+    },
+    {
+        "id": 64, "name": "Johnson's Baby Soap", "brand": "Johnson & Johnson", "price": 40, "qty": "75g", "category": "Baby Products", "season": "All", "substitutes": [], "aliases": ["baby soap"]
+    },
+    {
+        "id": 65, "name": "Pampers Diapers", "brand": "P&G", "price": 500, "qty": "48 pack", "category": "Baby Products", "season": "All", "substitutes": [], "aliases": ["diapers"]
+    },
+    {
+        "id": 66, "name": "Pedigree Dog Food", "brand": "Mars", "price": 350, "qty": "3kg", "category": "Pet Supplies", "season": "All", "substitutes": [], "aliases": ["dog food"]
+    },
+    {
+        "id": 67, "name": "Whiskas Cat Food", "brand": "Mars", "price": 180, "qty": "480g", "category": "Pet Supplies", "season": "All", "substitutes": [], "aliases": ["cat food"]
+    },
+    {
+        "id": 68, "name": "Soya Sauce", "brand": "Ching's", "price": 55, "qty": "200g", "category": "Condiments", "season": "All", "substitutes": [], "aliases": ["soy sauce"]
+    },
+    {
+        "id": 69, "name": "Vinegar", "brand": "American Garden", "price": 80, "qty": "473ml", "category": "Condiments", "season": "All", "substitutes": [], "aliases": ["sirka"]
+    },
+    {
+        "id": 70, "name": "Olive Oil", "brand": "Figaro", "price": 350, "qty": "500ml", "category": "Pantry", "season": "All", "substitutes": [1], "aliases": []
+    },
+    {
+        "id": 71, "name": "Pasta", "brand": "Bambino", "price": 90, "qty": "500g", "category": "Pantry", "season": "All", "substitutes": [6], "aliases": []
+    },
+    {
+        "id": 72, "name": "Peanut Butter", "brand": "Pintola", "price": 250, "qty": "1kg", "category": "Pantry", "season": "All", "substitutes": [73], "aliases": []
+    },
+    {
+        "id": 73, "name": "Jam - Mixed Fruit", "brand": "Kissan", "price": 140, "qty": "500g", "category": "Pantry", "season": "All", "substitutes": [72], "aliases": ["jam"]
+    },
+    {
+        "id": 74, "name": "Honey", "brand": "Dabur", "price": 200, "qty": "500g", "category": "Pantry", "season": "All", "substitutes": [], "aliases": ["shahad"]
+    },
+    {
+        "id": 75, "name": "Green Tea", "brand": "Lipton", "price": 150, "qty": "25 Bags", "category": "Beverages", "season": "All", "substitutes": [7], "aliases": []
+    },
+    {
+        "id": 76, "name": "Cabbage", "brand": "Local", "price": 30, "qty": "1 pc", "category": "Produce", "season": "Winter", "substitutes": [], "aliases": ["patta gobhi"]
+    },
+    {
+        "id": 77, "name": "Cauliflower", "brand": "Local", "price": 40, "qty": "1 pc", "category": "Produce", "season": "Winter", "substitutes": [], "aliases": ["phool gobhi"]
+    },
+    {
+        "id": 78, "name": "Bell Peppers (Capsicum)", "brand": "Local", "price": 60, "qty": "500g", "category": "Produce", "season": "All", "substitutes": [], "aliases": ["capsicum", "shimla mirch"]
+    },
+    {
+        "id": 79, "name": "Knorr Soup Packets", "brand": "Knorr", "price": 55, "qty": "4 servings", "category": "Snacks", "season": "Winter", "substitutes": [], "aliases": ["soup"]
+    },
+    {
+        "id": 80, "name": "Listerine Mouthwash", "brand": "Listerine", "price": 140, "qty": "250ml", "category": "Personal Care", "season": "All", "substitutes": [], "aliases": ["mouthwash"]
+    }
 ]
+
