@@ -1,5 +1,16 @@
 Flask
+
+# For handling environment variables (like API keys)
 python-dotenv
+
+# For text-to-speech functionality
 gTTS
+
+# For browser-based speech recognition
 SpeechRecognition
+
+# The library for the Groq AI API
 groq
+
+# A production-ready web server for Flask apps (for deployment)
+gunicorn
